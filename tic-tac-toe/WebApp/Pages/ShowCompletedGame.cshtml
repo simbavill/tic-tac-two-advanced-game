@@ -1,0 +1,76 @@
+﻿@page
+@using Domain
+@using GameBrain
+@model WebApp.Pages.ShowCompletedGame
+
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@functions {
+    private TicTacToeBrain _gameInstance = null!;
+}
+
+@{
+    _gameInstance = Model.GameInstance;
+    var gameStatus = _gameInstance.GetGameStatus();
+    var winner = _gameInstance.GetWinner(gameStatus);
+}
+
+
+<h2>@_gameInstance.GetConfigName()</h2>
+<h4>
+    <b>@_gameInstance.Players[0].ToString()</b> vs <b>@_gameInstance.Players[1].ToString()</b>
+</h4>
+
+@if (gameStatus == EGameStatus.Draw)
+{
+    <h4 class="draw-message">
+        <b>It's a Draw!</b>
+    </h4>
+}
+else
+{
+    <h2 class="win-message">
+        <strong>Congratulations!</strong>
+        <br>
+        <strong>Winner:</strong> @winner
+    </h2>
+}
+
+<div></div>
+
+<div class="tic-tac-toe-board">
+    @for (var y = 0; y < _gameInstance.ColumnYLength; y++)
+    {
+        <div class="tic-tac-toe-row">
+            @for (var x = 0; x < _gameInstance.RowXLength; x++)
+            {
+                var drawGrid = _gameInstance.IsCoordinateInGrid(x, y);
+                var cell = drawGrid ? "tic-tac-toe-cell grid" : "tic-tac-toe-cell";
+                var gamePiece = _gameInstance.GameBoard[_gameInstance.GetCoordIndex(x, y)];
+
+                <div class="@cell">
+                    @if (gamePiece == EGamePiece.Empty)
+                    {
+                        <span class="cell-content"></span>
+                    }
+                    else
+                    {
+                        <span class="cell-content">
+                            @_gameInstance.GameBoard[_gameInstance.GetCoordIndex(x, y)]
+                        </span>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<div class="my-button large mt-md-5">
+    <a class="btn btn-warning" asp-page="./Home" asp-route-username="@Model.UserName">
+        Back to home
+    </a>
+</div>
+

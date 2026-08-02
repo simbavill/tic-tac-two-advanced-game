@@ -1,0 +1,23 @@
+﻿@page
+@model WebApp.Pages.Home
+
+<h1 class="display-2">Home</h1>
+
+<div class="my-button large">
+    <a class="btn btn-primary" asp-page="./ChooseGameMode" asp-route-username="@Model.UserName">
+        Create new game
+    </a>
+</div>
+
+<div class="my-button large">
+    <a class="btn btn-primary" asp-page="./LoadGames" asp-route-username="@Model.UserName">
+        Load Games
+    </a>
+</div>
+
+<div class="my-button large">
+    <a class="btn btn-primary" asp-page="./ModifyConfigurations" asp-route-username="@Model.UserName">
+        Configurations
+    </a>
+</div>
+

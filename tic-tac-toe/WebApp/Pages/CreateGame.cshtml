@@ -1,0 +1,54 @@
+﻿@page
+@using Domain
+@model WebApp.Pages.CreateGame
+
+@{
+}
+
+<div class="text-md-center m-4">
+    <h1 class="display-4">New game</h1>
+</div>
+<div></div>
+
+<div class="row">
+    <div class="col-md-4"></div>
+
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="setup-section">
+                <h5>Create Player 1:</h5>
+                <label>
+                    <input asp-for="PlayerOnePiece" type="radio" value="@EGamePiece.X" checked/> X
+                </label>
+                <label>
+                    <input asp-for="PlayerOnePiece" type="radio" value="@EGamePiece.O"/> O
+                </label>
+            </div>
+
+            <div class="setup-section">
+                <h5>Create Player 2:</h5>
+                <div class="form-group">
+                    <input asp-for="PlayerTwoName" class="form-control" placeholder="Enter name ..." maxlength="20"  required/>
+                </div>
+            </div>
+
+            <div class="setup-section">
+                <h5>Select Starting Player</h5>
+                <label>
+                    <input asp-for="StartingPlayerNo" type="radio" name="StartingPlayer" value="0" checked/> Player 1
+                </label>
+                <label>
+                    <input asp-for="StartingPlayerNo" type="radio" name="StartingPlayer" value="1"/> Player 2
+                </label>
+            </div>
+
+            <div class="form-group gap-2">
+                <input type="submit" value="Start game" class="btn btn-primary"/>
+            </div>
+        </form>
+
+
+    </div>
+    <div class="col-md-4"></div>
+</div>

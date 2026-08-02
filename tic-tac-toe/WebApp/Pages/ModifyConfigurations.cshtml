@@ -1,0 +1,73 @@
+﻿@page
+@model WebApp.Pages.ModifyConfigurations
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Configurations</h1>
+
+<div class="my-button large">
+    <a class="btn btn-primary" asp-page="./Configs/Create" asp-route-username="@Model.UserName">
+        Create new configuration
+    </a>
+</div>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>
+            Config name
+        </th>
+        <th>
+            Board size & win condition
+        </th>
+        <th>
+            Special rules for Tic-Tac-Two
+        </th>
+        <th>
+            Last played
+        </th>
+        <th>
+            Created
+        </th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Config)
+    {
+        <tr>
+            <td>
+                <a class="btn btn-warning btn-group-lg" asp-page="./Configs/Edit" asp-route-id="@item.Id"
+                   asp-route-username="@Model.UserName">
+                    Edit
+                </a>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ConfigName)
+            </td>
+            <td>
+                @item.BoardSizeWidth x @item.BoardSizeHeight -> @item.WinCondition piece straight win condition
+            </td>
+            <td>
+                Special rules: Win grid size - @item.WinGridSize
+                | Move Pieces after turn - @item.MovePieceAfterNTurns
+                | Move grid after turn - @item.MoveGridAfterNTurns
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ModifiedAt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+                <a class="btn btn-outline-danger btn-group-lg" asp-page="./Configs/Delete" asp-route-id="@item.Id"
+                   asp-route-username="@Model.UserName">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,170 @@
+﻿@page
+@using Domain
+@using GameBrain
+@model WebApp.Pages.PlayGameMultiplayer
+
+@functions {
+    private TicTacToeBrain _gameInstance = null!;
+    private string _gameName = null!;
+    private int? PieceMoveableInNTurns => _gameInstance.MovePieceAfterNTurns + 1 - _gameInstance.TurnCount;
+    private int? GridMoveableInNTurns => _gameInstance.MoveGridAfterNTurns + 1 - _gameInstance.TurnCount;
+    private EGamePiece CurrentPlayerPiece => _gameInstance.CurrentPlayer.PlayerGamePiece;
+    private bool CanMovePiece => _gameInstance.CanMovePiece();
+    private bool IsMovePiecesEnabled => _gameInstance.IsMovePiecesEnabled();
+    private bool CanMoveGrid => _gameInstance.CanMoveGrid();
+    private bool IsMoveGridEnabled => _gameInstance.IsMoveGridEnabled();
+    private bool IsPlayerTurn => _gameInstance.CurrentPlayer.NickName == Model.UserName;
+
+
+    private bool IsRemovePhase => Model.RemovePiece != true;
+
+    private readonly (Coordinate coord, string label)[] _directions = new[]
+    {
+        (new Coordinate(-1, -1), "↖"), (new Coordinate(0, -1), "↑"), (new Coordinate(1, 1), "↗"),
+        (new Coordinate(-1, 0), "←"), (new Coordinate(0, 0), "Move Grid"), (new Coordinate(1, 0), "→"),
+        (new Coordinate(-1, 1), "↙"), (new Coordinate(0, 1), "↓"), (new Coordinate(1, 1), "↘")
+    };
+
+}
+
+@{
+    _gameInstance = Model.GameInstance;
+    _gameName = Model.Game.CreateGameName(_gameInstance.GetGameState());
+    var playerCount = _gameInstance.Players.Count(p => p != null);
+    
+    var refreshRate = 2000;
+    @if (_gameInstance.CurrentPlayer.PlayerType == EPlayerType.Ai)
+    {
+        refreshRate = 1000;
+    }
+}
+
+<h2>@_gameName</h2>
+
+<h4>Current player: @_gameInstance.CurrentPlayer</h4>
+@* <h4>Grid Center: @_gameInstance.WinGridCenterPosToString()</h4>  *@
+
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <div class="alert alert-danger" role="alert">
+        ERROR: @Model.Error
+    </div>
+}
+
+@if (playerCount < 2)
+{
+    <h4 class="m-5 text-warning"><b> Waiting for other player to join... </b></h4>
+}
+else
+{
+    @if (!IsPlayerTurn)
+    {
+        <h4 class="m-5 text-warning"><b> Other player is making a move... </b></h4>
+    }
+
+
+    <div class="tic-tac-toe-board">
+        @for (var y = 0; y < _gameInstance.ColumnYLength; y++)
+        {
+            <div class="tic-tac-toe-row">
+                @for (var x = 0; x < _gameInstance.RowXLength; x++)
+                {
+                    var drawGrid = _gameInstance.IsCoordinateInGrid(x, y);
+                    var cell = drawGrid ? "tic-tac-toe-cell grid" : "tic-tac-toe-cell";
+                    var gamePiece = _gameInstance.GameBoard[_gameInstance.GetCoordIndex(x, y)];
+
+                    <div class="cell" data-x="@x" data-y="@y">
+                        <div class="@cell">
+                            @if (gamePiece == EGamePiece.Empty)
+                            {
+                                if (IsPlayerTurn)
+                                {
+                                    <a class="cell-button" asp-route-x="@x" asp-route-y="@y"
+                                       asp-route-MovePiece="@Model.RemovePiece" asp-route-GameId="@Model.GameId"
+                                       asp-route-username="@Model.UserName">
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a class="cell-button"></a>
+                                }
+                            }
+                            else
+                            {
+                                if (CanMovePiece && gamePiece == CurrentPlayerPiece && !IsRemovePhase && IsPlayerTurn)
+                                {
+                                    <span class="cell-content">
+                                <a asp-route-x="@x" asp-route-y="@y" asp-route-RemovePiece="@true"
+                                   asp-route-GameId="@Model.GameId"
+                                   asp-route-username="@Model.UserName">
+                                    @gamePiece</a>
+                                </span>
+                                }
+                                else
+                                {
+                                    <span class="cell-content">
+                                    @gamePiece
+                                </span>
+                                }
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+
+    @if (CanMoveGrid)
+    {
+        <div class="grid-container">
+            @for (var i = 0; i < _directions.Length; i++)
+            {
+                if (i != 4)
+                {
+                    <a class="grid-button"
+                       asp-page="/PlayGame"
+                       asp-route-x="@_directions[i].coord.X"
+                       asp-route-y="@_directions[i].coord.Y"
+                       asp-route-GameId="@Model.GameId"
+                       asp-route-username="@Model.UserName"
+                       asp-route-moveGrid="true">@_directions[i].label</a>
+                }
+                else
+                {
+                    <a class="grid-button">@_directions[i].label</a>
+                }
+            }
+        </div>
+    }
+    else if (IsMoveGridEnabled)
+    {
+        <div class="grid-container">
+            <a class="grid-button alert">&nbsp; Grid is moveable after
+                @GridMoveableInNTurns turns &nbsp;|&nbsp; Grid can be moved 1 space at a time. &nbsp;</a>
+        </div>
+    }
+
+    @if (IsMovePiecesEnabled && !CanMovePiece)
+    {
+        <div class="grid-container">
+            <a class="grid-button alert"> &nbsp; Pieces are moveable after
+                @PieceMoveableInNTurns turns &nbsp;|&nbsp; Pieces can be moved freely - just click on your piece & then
+                click on a desired empty place &nbsp;</a>
+
+        </div>
+    }
+}
+
+<div class="my-button large mt-md-5">
+    <a class="btn btn-warning" asp-page="./LoadGames" asp-route-username="@Model.UserName">
+        Back to home
+    </a>
+</div>
+
+
+<script>
+    setInterval(() => {
+        location.reload();
+    }, @refreshRate);
+</script>

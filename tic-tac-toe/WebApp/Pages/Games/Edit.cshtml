@@ -1,0 +1,84 @@
+@page
+@model WebApp.Pages_Games.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Game</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                
+                <label asp-for="Game.GameName" class="control-label"></label>
+                <input asp-for="Game.GameName" class="form-control" />
+                <span asp-validation-for="Game.GameName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Game.GameState" class="control-label"></label>
+                <input asp-for="Game.GameState" class="form-control" />
+                <span asp-validation-for="Game.GameState" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Game.UserName" class="control-label"></label>
+                <input asp-for="Game.UserName" class="form-control" />
+                <span asp-validation-for="Game.UserName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Game.SecondUserName" class="control-label"></label>
+                <input asp-for="Game.SecondUserName" class="form-control" />
+                <span asp-validation-for="Game.SecondUserName" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Game.IsMultiplayerGame" /> @Html.DisplayNameFor(model => model.Game.IsMultiplayerGame)
+                </label>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Game.GameStatus" class="control-label"></label>
+                <select asp-for="Game.GameStatus" class="form-control"></select>
+                <span asp-validation-for="Game.GameStatus" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Game.ConfigId" class="control-label"></label>
+                <select asp-for="Game.ConfigId" class="form-control" asp-items="ViewBag.ConfigId"></select>
+                <span asp-validation-for="Game.ConfigId" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="Game.Id" />
+            <div class="form-group">
+                
+                <label asp-for="Game.CreatedAt" class="control-label"></label>
+                <input asp-for="Game.CreatedAt" class="form-control" />
+                <span asp-validation-for="Game.CreatedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Game.ModifiedAt" class="control-label"></label>
+                <input asp-for="Game.ModifiedAt" class="form-control" />
+                <span asp-validation-for="Game.ModifiedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index" asp-route-username="@Model.UserName">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

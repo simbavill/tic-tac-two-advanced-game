@@ -1,0 +1,72 @@
+@page
+@model WebApp.Pages_Games.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Game[0].GameName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Game[0].UserName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Game[0].SecondUserName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Game[0].IsMultiplayerGame)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Game[0].GameStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Game[0].CreatedAt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Game[0].ModifiedAt)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var game in Model.Game) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => game.GameName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => game.UserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => game.SecondUserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => game.IsMultiplayerGame)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => game.GameStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => game.CreatedAt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => game.ModifiedAt)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@game.Id" asp-route-username="@Model.UserName">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@game.Id" asp-route-username="@Model.UserName">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@game.Id" asp-route-username="@Model.UserName">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

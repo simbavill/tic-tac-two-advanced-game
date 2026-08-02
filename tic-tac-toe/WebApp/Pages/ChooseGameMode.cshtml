@@ -1,0 +1,26 @@
+﻿@page
+@model WebApp.Pages.ChooseGameMode
+
+<h1 class="display-2">Game Setup</h1>
+
+<form method="post">
+    <div class="setup-section">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <h5 class="fw-bold m-2">Select configuration:</h5>
+        <div class="form-group dynamic">
+            <select asp-for="ConfigName" class="form-select " asp-items="Model.ConfigSelectList"></select>
+        </div>
+    </div>
+
+    <div class="setup-section">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <h5 class="fw-bold m-2">Select game mode:</h5>
+        <div class="form-group dynamic">
+            <select asp-for="ModeId" class="form-select" asp-items="Model.ModeSelectList"></select>
+        </div>
+    </div>
+
+    <div class="my-button large ">
+        <input type="submit" value="Setup game" class="btn btn-primary"/>
+    </div>
+</form>

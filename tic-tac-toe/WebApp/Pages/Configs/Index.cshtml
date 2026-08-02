@@ -1,0 +1,90 @@
+@page
+@model WebApp.Pages_Configs.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Config[0].ConfigName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Config[0].UserName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Config[0].BoardSizeWidth)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Config[0].BoardSizeHeight)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Config[0].WinCondition)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Config[0].WinGridSize)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Config[0].MovePieceAfterNTurns)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Config[0].MoveGridAfterNTurns)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Config[0].CreatedAt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Config[0].ModifiedAt)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Config) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ConfigName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BoardSizeWidth)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BoardSizeHeight)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.WinCondition)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.WinGridSize)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MovePieceAfterNTurns)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MoveGridAfterNTurns)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ModifiedAt)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id" asp-route-username="@Model.UserName">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id" asp-route-username="@Model.UserName">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id" asp-route-username="@Model.UserName">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

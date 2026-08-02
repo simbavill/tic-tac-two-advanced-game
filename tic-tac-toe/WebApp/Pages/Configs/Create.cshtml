@@ -1,0 +1,69 @@
+@page
+@model WebApp.Pages_Configs.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Config</h4>
+<hr/>
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <h4 class="m-5 fw-bold">Required:</h4>
+            <div class="form-group">
+                Configuration name
+                <input asp-for="Config.ConfigName" class="form-control"/>
+                <span asp-validation-for="Config.ConfigName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                Board Size (square size x size)
+                <input asp-for="Config.BoardSizeWidth" class="form-control"/>
+                <span asp-validation-for="Config.BoardSizeWidth" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                Pieces needed in a straight to win
+                <input asp-for="Config.WinCondition" class="form-control"/>
+                <span asp-validation-for="Config.WinCondition" class="text-danger"></span>
+            </div>
+            <h4 class="m-5">Optional:</h4>
+            <div class="form-group">
+                Win grid size (square size x size)
+                <input asp-for="Config.WinGridSize" class="form-control"/>
+                <span asp-validation-for="Config.WinGridSize" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                Can move piece after this amount of turns
+                <input asp-for="Config.MovePieceAfterNTurns" class="form-control"/>
+                <span asp-validation-for="Config.MovePieceAfterNTurns" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                Can move grid after this amount of turns
+                <input asp-for="Config.MoveGridAfterNTurns" class="form-control"/>
+                <span asp-validation-for="Config.MoveGridAfterNTurns" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary"/>
+            </div>
+        </form>
+    </div>
+</div>
+
+@{
+    var route = "Index";
+    if (Model.UserName != "ADMIN") { route = "../ModifyConfigurations";}
+}
+
+<div>
+    <a asp-page="@route" asp-route-username="@Model.UserName">Back to List</a>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

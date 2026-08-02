@@ -1,0 +1,88 @@
+@page
+@model WebApp.Pages_Configs.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Config</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Config.ConfigName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Config.ConfigName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Config.UserName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Config.UserName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Config.BoardSizeWidth)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Config.BoardSizeWidth)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Config.BoardSizeHeight)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Config.BoardSizeHeight)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Config.WinCondition)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Config.WinCondition)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Config.WinGridSize)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Config.WinGridSize)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Config.MovePieceAfterNTurns)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Config.MovePieceAfterNTurns)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Config.MoveGridAfterNTurns)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Config.MoveGridAfterNTurns)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Config.CreatedAt)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Config.CreatedAt)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Config.ModifiedAt)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Config.ModifiedAt)
+        </dd>
+    </dl>
+
+    @{
+        var route = "./Index";
+        if (Model.UserName != "ADMIN") { route = "../ModifyConfigurations";}
+    }
+
+    <form method="post">
+        <input type="hidden" asp-for="Config.Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-page="@route" asp-route-username="@Model.UserName">Back to List</a>
+    </form>
+    
+</div>

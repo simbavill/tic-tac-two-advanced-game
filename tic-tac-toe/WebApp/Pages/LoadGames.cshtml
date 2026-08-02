@@ -1,0 +1,82 @@
+﻿@page
+@using Domain
+@model LoadGames
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Games</h1>
+
+<div class="my-button large">
+    <a class="btn btn-primary mx-auto" asp-page="./ChooseGameMode" asp-route-username="@Model.UserName">
+        Create new game
+    </a>
+</div>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th></th>
+        <th>
+            Game Name
+        </th>
+        <th>
+            Configuration
+        </th>
+        <th>
+            Created at
+        </th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var game in Model.Game)
+    {
+        <tr>
+            <td>
+                @{
+                    var isCompletedGame = game.GetGameState().GameStatus != EGameStatus.Ongoing;
+                    if (isCompletedGame)
+                    {
+                        <a class="btn btn-secondary btn-group-lg" asp-page="./ShowCompletedGame"
+                           asp-route-GameId="@game.Id"
+                           asp-route-username="@Model.UserName">
+                            Show
+                        </a>
+                    }
+                    else
+                    {
+                        var playButtonText = game.IsMultiplayerGame ? "Join" : "Play";
+                        var buttonClass = game.IsMultiplayerGame ? "info" : "success";
+                        var route = game.IsMultiplayerGame ? "PlayGameMultiplayer" : "PlayGame";
+                        var secondUserName = game.UserName != Model.UserName ? Model.UserName : "";
+                        
+
+                        <a class="btn btn-@buttonClass btn-group-lg" asp-page="./@route" asp-route-GameId="@game.Id"
+                           asp-route-username="@Model.UserName" asp-route-secondUserName="@secondUserName">
+                            &nbsp; @playButtonText &nbsp;
+                        </a>
+                    }
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => game.GameName)
+            </td>
+            <td>
+                @{
+                    var configName = game.GetGameState().Config.ConfigName;
+                    @Html.DisplayFor(modelItem => configName)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => game.CreatedAt)
+            </td>
+            <td>
+                <a class="btn btn-outline-danger" asp-page="./Games/Delete" asp-route-id="@game.Id"
+                   asp-route-username="@Model.UserName">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
